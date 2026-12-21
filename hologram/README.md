@@ -45,7 +45,7 @@ Shared link ────────┘        │
 * **Designer-supplied ZIP:** `print/moo-hologram-qr.png`: 2385 px, ECC level Q, with a 4-module quiet zone. Print it at least 20 mm wide.
 * The portrait source is only 176 × 206 px. For sharper print, replace `assets/vineet-tomar-portrait.jpg` with a photo of at least 600 × 600 px and rerun the badge build.
 
-**Public GitHub site:** `/hologram/print/` generates a scannable QR and 300 dpi print artwork in-browser; use its print command to Save as PDF. The binary PDF/PNG originals remain in the supplied ZIP and are not hosted in the public repository. The published portrait uses the repaired SVG wrapper to avoid the legacy JPEG rendering problem.
+**Public GitHub site:** `/hologram/print/moo-hologram-qr.svg` provides a permanent vector QR independent of third-party libraries. `/hologram/print/` generates a scannable QR and 300 dpi print artwork in-browser; use its print command to Save as PDF. The binary PDF/PNG originals remain in the supplied ZIP and are not hosted in the public repository. The published portrait uses the repaired SVG wrapper to avoid the legacy JPEG rendering problem.
 
 ## 5. Costs (December 2026, approximate)
 
