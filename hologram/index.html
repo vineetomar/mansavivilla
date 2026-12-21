@@ -169,9 +169,9 @@ footer a{color:var(--muted)}
     <div class="stage" id="stage">
       <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
       <div class="halo"></div><div class="floor"></div>
-      <img class="portrait" id="portrait" src="../assets/vineet-tomar-portrait.jpg?v=20261221" alt="Portrait of Vineet Tomar" width="176" height="206">
+      <img class="portrait" id="portrait" src="../assets/vineet-tomar-portrait.svg?v=20261221" alt="Portrait of Vineet Tomar" width="176" height="206">
       <span class="monogram" aria-hidden="true">VT</span>
-      <video id="introVideo" playsinline preload="none" controls controlslist="nodownload" poster="../assets/vineet-tomar-portrait.jpg?v=20261221"
+      <video id="introVideo" playsinline preload="none" controls controlslist="nodownload" poster="../assets/vineet-tomar-portrait.svg?v=20261221"
         aria-label="AI-generated video introduction of Vineet Tomar"></video>
       <div class="lines"></div><div class="scan"></div>
       <div class="ai-label" id="aiLabel"><span id="aiBadge">AI-generated avatar</span><span class="live" id="modeBadge">Tap for sound</span></div>
@@ -233,8 +233,8 @@ footer a{color:var(--muted)}
         <div>
           <p class="url" id="permalink"></p>
           <div class="row">
-            <a class="btn copper" href="print/moo-hologram-qr.png" download>Download print QR (PNG)</a>
-            <a class="btn" href="print/moo-badge-85x110-vineet-tomar.pdf" download>Badge artwork (PDF)</a>
+            <a class="btn copper" href="print/">Generate / download print QR ↗</a>
+            <a class="btn" href="print/">Print badge / Save PDF ↗</a>
           </div>
         </div>
       </div>
@@ -431,7 +431,7 @@ $('copyUrl').addEventListener('click', () => copyLink(t => $('nfcStatus').textCo
 
 /* ===== QR (on-screen) ===== */
 (function(){
-  if(typeof QRCode === 'undefined'){ $('qr').innerHTML = '<img src="print/moo-hologram-qr.png" alt="QR code for '+PERMALINK+'">'; return; }
+  if(typeof QRCode === 'undefined'){ $('qr').innerHTML = '<a href="print/" style="color:#fff">QR unavailable here; open Print QR Studio ↗</a>'; return; }
   $('qr').innerHTML = '';
   new QRCode($('qr'), {text:PERMALINK, width:172, height:172, colorDark:'#071B18', colorLight:'#FFFFFF', correctLevel:QRCode.CorrectLevel.Q});
 })();
