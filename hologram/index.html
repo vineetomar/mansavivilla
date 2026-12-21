@@ -68,8 +68,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .monogram{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:64px var(--serif);color:var(--cyan);z-index:3;display:none}
 .stage.no-photo .monogram{display:block}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;display:none;background:#000}
-.stage.playing video,.stage.paused video{display:block}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;display:none;background:#071b18}
+.stage.playing iframe{display:block}
 .scan{position:absolute;left:6%;right:6%;height:2px;top:8%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);z-index:6;opacity:.55;animation:scan 5s linear infinite;pointer-events:none}
 .lines{position:absolute;inset:0;z-index:6;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(114,238,227,.04) 5px 6px)}
 .stage.playing .scan{opacity:.18}
@@ -171,8 +171,7 @@ footer a{color:var(--muted)}
       <div class="halo"></div><div class="floor"></div>
       <img class="portrait" id="portrait" src="../assets/vineet-tomar-portrait.svg?v=20261221" alt="Portrait of Vineet Tomar" width="176" height="206">
       <span class="monogram" aria-hidden="true">VT</span>
-      <video id="introVideo" playsinline preload="none" controls controlslist="nodownload" poster="../assets/vineet-tomar-portrait.svg?v=20261221"
-        aria-label="AI-generated video introduction of Vineet Tomar"></video>
+      <iframe id="heygenEmbed" title="Welcome to MOO — AI-generated video introduction" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <div class="lines"></div><div class="scan"></div>
       <div class="ai-label" id="aiLabel"><span id="aiBadge">AI-generated avatar</span><span class="live" id="modeBadge">Tap for sound</span></div>
       <button class="playbig" id="playBig" type="button"><span class="tri">▶</span><span id="playLabel">Watch my introduction</span></button>
@@ -201,9 +200,14 @@ footer a{color:var(--muted)}
         <button class="btn" id="copyShare" type="button">Copy link</button>
       </div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
+      <p class="fine" style="margin:8px 0 14px">
+        The HeyGen video loads only when you tap Watch. If the embedded player is unavailable,
+        <a href="https://app.heygen.com/embeds/3e9559228103414584ab4bb8403aa988" target="_blank" rel="noopener noreferrer">open the video directly ↗</a>.
+        The creator must enable public sharing in HeyGen for visitors without an account.
+      </p>
 
       <details class="transcript">
-        <summary>Read the introduction transcript</summary>
+        <summary>Read the full MOO introduction text (the HeyGen clip may be shorter)</summary>
         <div id="transcriptText"></div>
       </details>
     </div>
@@ -263,7 +267,7 @@ footer a{color:var(--muted)}
   <section class="block">
     <div class="panel">
       <div class="kicker">Privacy &amp; disclosure</div>
-      <p class="muted" style="margin-top:8px">The introduction video shows an <b>AI-generated avatar</b>. It was made with HeyGen and authorised by Vineet Tomar to represent him. The voice is synthetic unless stated otherwise. This page sets no cookies and runs no analytics. It doesn't collect your phone number, and it stores nothing about you. Saving the contact and sharing happen on your own device. If you choose to register interest on the main MOO page, that form explains how your details are handled.</p>
+      <p class="muted" style="margin-top:8px">The introduction video shows an <b>AI-generated avatar</b>. It was made with HeyGen and authorised by Vineet Tomar to represent him. The voice is synthetic unless stated otherwise. This page sets no first-party cookies and runs no first-party analytics. The optional embedded HeyGen player loads only after you click Watch; HeyGen may process your IP address, cookies or playback activity. This website doesn't collect your phone number or store your answers. Saving the contact and sharing happen on your own device. If you choose to register interest on the main MOO page, that form explains how your details are handled.</p>
     </div>
   </section>
   </main>
@@ -280,9 +284,11 @@ footer a{color:var(--muted)}
 'use strict';
 /* ===== CONFIG: change these when the video is updated (QR/NFC never change) ===== */
 const PERMALINK   = 'https://vineetomar.github.io/mansavivilla/hologram/';
-const VIDEO_URL   = '../assets/moo-hologram-intro.mp4';
-const VIDEO_VER   = '1';            // bump after replacing the MP4 so phones fetch the new file
-const CAPTIONS    = '../assets/moo-hologram-intro.en.vtt'; // optional; used only if present
+const HEYGEN_VIDEO_ID = '3e9559228103414584ab4bb8403aa988';
+const HEYGEN_EMBED = 'https://app.heygen.com/embeds/' + HEYGEN_VIDEO_ID;
+const HEYGEN_VIDEO_PAGE = 'https://app.heygen.com/videos/' + HEYGEN_VIDEO_ID;
+// Never paste HeyGen's short-lived signed MP4 download URL here.
+// The HeyGen video must be shared with "Anyone with the link" for public playback.
 const SCRIPT_TEXT = [
  "Hello, I'm Vineet Tomar.",
  "Welcome to MOO — Men of Opportunity.",
@@ -331,51 +337,27 @@ $('permalink').textContent = PERMALINK;
 /* Portrait fallback */
 $('portrait').addEventListener('error', () => { $('portrait').hidden = true; $('stage').classList.add('no-photo'); });
 
-/* ===== Video vs. fallback ===== */
-const stage = $('stage'), vid = $('introVideo');
-let videoAvailable = null;   // null = unknown, true/false after check
-async function checkVideo(){
-  try{
-    const r = await fetch(VIDEO_URL+'?v='+VIDEO_VER, {method:'HEAD', cache:'no-store'});
-    const ct = r.headers.get('content-type') || '';
-    videoAvailable = r.ok && (ct.includes('video') || ct.includes('octet-stream') || ct === '');
-  }catch(e){ videoAvailable = false; }
-  applyMode();
-}
-function applyMode(){
-  if(videoAvailable){
-    $('aiBadge').textContent = 'AI-generated avatar';
-    $('modeBadge').textContent = 'Tap for sound';
-    $('playLabel').textContent = 'Watch my introduction';
+/* ===== HeyGen on-demand embedded video (never use expiring MP4 URLs) ===== */
+const stage = $('stage'), heygenFrame = $('heygenEmbed');
+function watch(){
+  if(stage.classList.contains('playing')){
+    // Removing the iframe URL stops remote playback without touching the QR/NFC destination.
+    heygenFrame.removeAttribute('src');
+    stage.classList.remove('playing');
     $('watchSub').textContent = 'AI-generated video · sound starts when you tap';
-  }else{
-    $('aiBadge').textContent = 'Photo · video soon';
-    $('modeBadge').textContent = 'Device voice';
-    $('playLabel').textContent = 'Hear my introduction';
-    $('watchSub').textContent = 'Video coming soon · read aloud by your device voice';
-  }
-}
-function startVideo(){
-  if(!vid.src){
-    vid.src = VIDEO_URL+'?v='+VIDEO_VER;
-    fetch(CAPTIONS,{method:'HEAD'}).then(r=>{ if(r.ok){ const t=document.createElement('track'); t.kind='captions'; t.srclang='en'; t.label='English'; t.src=CAPTIONS; t.default=true; vid.appendChild(t);} }).catch(()=>{});
+    $('modeBadge').textContent = 'Tap for sound';
+    status('Video closed. You can play it again or explore the opportunities below.');
+    return;
   }
   if('speechSynthesis' in window) speechSynthesis.cancel();
-  vid.muted = false;                  // sound only after this explicit tap
+  heygenFrame.src = HEYGEN_EMBED; // only load external HeyGen after a voluntary tap
   stage.classList.add('playing');
-  const p = vid.play();
-  if(p) p.catch(() => { stage.classList.remove('playing'); stage.classList.add('paused'); status('Tap the play control on the video to start.'); });
-  status('Playing an AI-generated introduction. Use the video controls to pause or replay.');
+  $('aiBadge').textContent = 'AI-generated avatar · HeyGen';
+  $('modeBadge').textContent = 'HeyGen player';
+  $('playLabel').textContent = 'Watch my introduction';
+  $('watchSub').textContent = 'Tap again to close · video hosted by HeyGen';
+  status('Loading the HeyGen video. Press Play in the player for sound. If it is unavailable, use the direct link below. HeyGen may receive device and usage data when this player loads.');
 }
-vid.addEventListener('pause', () => { if(!vid.ended){ stage.classList.remove('playing'); stage.classList.add('paused'); } });
-vid.addEventListener('play',  () => { stage.classList.add('playing'); stage.classList.remove('paused'); });
-vid.addEventListener('ended', () => { stage.classList.remove('playing','paused'); status('Thanks for watching. Explore my opportunities or save my contact.'); });
-vid.addEventListener('error', () => {
-  if(!vid.src) return;
-  videoAvailable = false; stage.classList.remove('playing','paused'); vid.removeAttribute('src'); vid.load(); applyMode();
-  status('The video could not load, so the photo is shown instead. Tap again to hear the introduction in your device voice.');
-});
-
 /* Device-voice fallback: always labelled as synthetic, never presented as lip-sync */
 let speaking = false;
 function speak(text, label){
@@ -388,13 +370,11 @@ function speak(text, label){
   u.onend = u.onerror = () => { speaking=false; status('Finished.'); };
   s.cancel(); s.speak(u);
 }
-function watch(){
-  if(videoAvailable === false){ speak(SCRIPT_TEXT.join(' '), 'Reading the introduction aloud'); return; }
-  startVideo();
-}
+
+/* The live HeyGen player is embedded. TTS remains only for the curated written answers. */
 $('watchBtn').addEventListener('click', () => { stage.scrollIntoView({behavior:'smooth', block:'center'}); watch(); });
 $('playBig').addEventListener('click', watch);
-checkVideo();
+window.addEventListener('pagehide', () => heygenFrame.removeAttribute('src'));
 
 /* ===== Ask my digital twin ===== */
 let current = 0;
