@@ -18,9 +18,9 @@ h1{font:normal 42px Georgia,serif;margin:12px 0}h2{font-size:20px}.muted{color:#
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 'use strict';
-const URL='https://vineetomar.github.io/mansavilla/hologram/'.replace('/mansavilla/','/mansavivilla/');
+const URL='https://vineetomar.github.io/mansavivilla/hologram/';
 const NAME='Vineet Tomar';let qr=null;
-function createQR(){const box=document.getElementById('qrbox');if(typeof QRCode==='undefined'){box.textContent='QR generator could not load. Check internet connectivity.';return}box.innerHTML='';new QRCode(box,{text:URL,width:300,height:300,colorDark:'#050c08',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});qr=box.querySelector('canvas');}
+function createQR(){const box=document.getElementById('qrbox');if(typeof QRCode==='undefined'){box.innerHTML='<img src="moo-hologram-qr.svg" alt="MOO hologram QR code" width="300" height="300">';const img=box.querySelector('img');img.onload=()=>{const fallback=document.createElement('canvas');fallback.width=fallback.height=300;const ctx=fallback.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,300,300);ctx.drawImage(img,0,0,300,300);qr=fallback;makeBadge();};return}box.innerHTML='';new QRCode(box,{text:URL,width:300,height:300,colorDark:'#050c08',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});qr=box.querySelector('canvas');}
 function save(canvas,fn){const a=document.createElement('a');a.download=fn;a.href=canvas.toDataURL('image/png');document.body.append(a);a.click();a.remove()}
 function downloadQR(){if(!qr){alert('QR code not yet available.');return}const c=document.createElement('canvas');c.width=c.height=1200;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1200,1200);g.imageSmoothingEnabled=false;g.drawImage(qr,80,80,1040,1040);save(c,'MOO-Hologram-QR-1200.png')}
 function rrect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
