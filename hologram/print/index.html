@@ -27,14 +27,15 @@ function rrect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function makeBadge(){
  if(!qr)return;const c=document.getElementById('badge'),g=c.getContext('2d');
  const grad=g.createLinearGradient(0,0,1075,1370);grad.addColorStop(0,'#195a4a');grad.addColorStop(1,'#062b24');g.fillStyle=grad;g.fillRect(0,0,1075,1370);
- g.strokeStyle='#DC976C';g.lineWidth=14;rrect(g,34,35,1007,1300,32);g.stroke();
- g.textAlign='center';g.fillStyle='#ffdcbe';g.font='bold 160px Arial';g.fillText('MOO',537,230);
- g.fillStyle='#fff8ee';g.font='bold 34px Arial';g.fillText('MEN OF OPPORTUNITY',537,295);
- g.strokeStyle='#DC976C';g.lineWidth=3;g.beginPath();g.moveTo(235,333);g.lineTo(840,333);g.stroke();
- g.font='bold 61px Arial';g.fillText(NAME,537,422,990);
- g.fillStyle='#fff';rrect(g,143,480,789,789,24);g.fill();g.imageSmoothingEnabled=false;g.drawImage(qr,200,537,675,675);g.imageSmoothingEnabled=true;
- g.fillStyle='#ffdcbe';g.font='bold 35px Arial';g.fillText('SCAN TO DISCOVER OPPORTUNITIES',537,1294,990);
- g.font='24px Arial';g.fillText('LOCAL  •  DIGITAL  •  TRUST',537,1328);
+ /* 300 dpi: bleed 3 mm = 35 px, safe zone 3 mm inside trim = 71 px from page edge */
+ g.strokeStyle='#DC976C';g.lineWidth=12;rrect(g,77,77,921,1216,28);g.stroke();
+ g.textAlign='center';g.fillStyle='#ffdcbe';g.font='bold 160px Arial';g.fillText('MOO',537,250);
+ g.fillStyle='#fff8ee';g.font='bold 34px Arial';g.fillText('MEN OF OPPORTUNITY',537,305);
+ g.strokeStyle='#DC976C';g.lineWidth=3;g.beginPath();g.moveTo(247,338);g.lineTo(828,338);g.stroke();
+ g.font='bold 58px Arial';g.fillText(NAME,537,412,820);
+ g.fillStyle='#fff';rrect(g,187,452,700,700,24);g.fill();g.imageSmoothingEnabled=false;g.drawImage(qr,237,502,600,600);g.imageSmoothingEnabled=true;
+ g.fillStyle='#ffdcbe';g.font='bold 35px Arial';g.fillText('SCAN TO DISCOVER OPPORTUNITIES',537,1212,820);
+ g.font='24px Arial';g.fillText('LOCAL  •  DIGITAL  •  TRUST',537,1252);
  const url=c.toDataURL('image/png');document.getElementById('badgePreview').src=url;document.getElementById('printImage').src=url;
 }
 function downloadBadge(){if(!qr)return alert('Please allow the QR library to load.');makeBadge();save(document.getElementById('badge'),'MOO-Vineet-Tomar-Badge-300dpi.png')}
