@@ -2,34 +2,36 @@
 
 Permanent URL (QR + NFC): **https://vineetomar.github.io/mansavivilla/hologram/**
 
-This is a static page on GitHub Pages. It has no backend, cookies, analytics or API keys.
+This is a static page on GitHub Pages. It has no MOO backend, first-party analytics or embedded API keys. The optional HeyGen player is third-party content loaded after the visitor chooses to watch.
 
-## 1. Architecture
+## 1. Architecture (HeyGen hosted embed)
 
 ```
 NFC tag (NDEF URL) ─┐
 Printed QR ─────────┼──► /hologram/  (static HTML on GitHub Pages)
-Shared link ────────┘        │
-                             ├─ ../assets/moo-hologram-intro.mp4   AI avatar video (HeyGen render, optional captions via HyperFrames)
-                             ├─ ../assets/moo-hologram-intro.en.vtt  optional captions (auto-loaded if present)
-                             ├─ ../assets/vineet-tomar-portrait.jpg  poster and fallback
-                             ├─ vineet-tomar-moo.vcf                  Save Contact (vCard 3.0 + photo)
-                             ├─ print/                                Browser QR/badge generator with print-to-PDF
-                             └─ ../#opportunities                     live Offer / Seek / Build board (main page)
+Shared link ────────┘       │
+                            ├─ Click-to-load HeyGen iframe (video 3e9559228103414584ab4bb8403aa988)
+                            ├─ ../assets/vineet-tomar-portrait.svg  poster/fallback
+                            ├─ vineet-tomar-moo.vcf                  Save Contact
+                            ├─ print/                                QR/badge print studio
+                            └─ ../#opportunities                     live opportunity board
 ```
 
-* **The QR/NFC never change.** They only hold the page URL. The video and opportunities can be replaced at any time.
-* **Video detection:** the page sends a `HEAD` request for the MP4. If it's present, the stage shows a labelled AI avatar with a tap-to-play button. Sound starts only after the visitor taps; nothing autoplays. If the MP4 is missing or fails to load, the page shows the portrait. "Hear my introduction" then reads the approved script in the device's own text-to-speech voice, clearly labelled as synthetic.
-* **Ask My Digital Twin:** the eight answers are written in advance, in `QA` inside `index.html`. It is not a live AI and says so.
-* **Web NFC:** writes an NDEF URL record from Chrome on an NFC-enabled Android phone. On other devices, use the NFC Tools steps.
+* **Permanent URL:** the QR and NFC always use `https://vineetomar.github.io/mansavivilla/hologram/`. Changing the embedded video does not require reprinting anything.
+* **Completed video:** HeyGen ID `3e9559228103414584ab4bb8403aa988`, titled *Welcome to MOO Men of Opportunity*, approximately 15.9 seconds. The HTML loads `https://app.heygen.com/embeds/<id>` only when visitors tap Watch. The user must enable **Share → Anyone with the link** and allow embedding. Public playback has not yet been independently confirmed across devices.
+* **Why not the direct HeyGen MP4?** HeyGen's `get_video` returned a signed download URL with an expiry. Static HTML must not hardcode it. Use HeyGen's supported embed endpoint or host a permanent MP4 elsewhere.
+* **Privacy:** the static MOO page has no first-party analytics or tracking cookies. Once visitors activate the video, the embedded HeyGen player may process IP, cookies or playback activity. The page discloses this before/after click.
+* **Fallback:** before clicking, the portrait is shown. If the embed is unavailable, the page gives visitors a direct HeyGen link. This is a real recording, not a text-to-speech impersonation.
+* **Q&A:** eight curated text responses are not a live AI. Device synthetic speech is available for their written answers.
+* **Web NFC:** uses Android Chrome's Web NFC where available, otherwise standard NFC-writing apps.
 
-## 2. Updating the video (no reprint needed)
+## 2. Replacing the embedded video
 
-1. Render in HeyGen Studio: 9:16, 1080p, the "Thoughtful leader in office setting" look, the approved script, an Indian-English voice and no music.
-2. Optional: in HyperFrames, add a captions effect to the MP4.
-3. Web-optimise the file. Target under 15 MB, with the `moov` atom at the start:
-   `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -crf 23 -vf scale=1080:-2 -c:a aac -b:a 128k -movflags +faststart moo-hologram-intro.mp4`
-4. Commit it as `assets/moo-hologram-intro.mp4`. Then increase `VIDEO_VER` in `hologram/index.html` so phones fetch the new file instead of a cached copy.
+1. Generate or select an approved HeyGen video and confirm it is completed.
+2. In HeyGen open the video → **Share**, choose **Anyone with the link**, and enable public embedding as applicable.
+3. In `hologram/index.html` change `HEYGEN_VIDEO_ID` to the new completed ID. Never paste short-lived signed MP4 URLs.
+4. Test from a logged-out phone and from another browser. Verify sound after a deliberate tap. If public sharing is disabled or the provider changes the embed endpoint, use HeyGen's official copied Embed HTML.
+5. Recheck the visible full introduction text if the new recording differs from it.
 
 ## 3. NFC setup
 
@@ -62,9 +64,9 @@ Shared link ────────┘        │
 | Check | How | v1.0 status |
 |---|---|---|
 | Page loads, no JS errors | Headless Chrome, 390 px and 1366 px | ✅ Tested locally |
-| Video plays with sound after tap | Temporary test MP4 at the real path | ✅ Tested locally. Repeat with the real HeyGen MP4 |
-| Fallback when video missing | No MP4 present | ✅ Portrait + device-voice label |
-| Lip sync and audio quality | Watch the real render on a phone | ⏳ Needs the HeyGen MP4 |
+| HeyGen embed displays with sound after tap | Enable public share and test the external player | ⏳ HTML integrated; public playback and permissions require live test |
+| Embed inaccessible | Open direct link, portrait remains available | ⏳ Public-share test required |
+| Lip sync and audio quality | Play the 15.9s HeyGen recording on a phone | ⏳ Real-device review required |
 | QR decodes to the permanent URL | OpenCV decode of PNG and badge (also at 105 dpi) | ✅ |
 | QR scans from the printed badge | Phone camera on the physical print | ⏳ After printing |
 | VCF valid with photo | vobject parse, photo decodes | ✅ Import on a real Android/iPhone still to do |
@@ -73,7 +75,7 @@ Shared link ────────┘        │
 | Opportunity / LinkedIn / MVH / MSCP links | Link targets checked | ✅ |
 | Main-page registration unchanged | `index.html` not modified | ✅ |
 | No private data exposed | Static page, no form, no storage, no keys | ✅ |
-| Deployed on GitHub Pages | Push to `main` and check the live URL | ⏳ |
+| Deployed on GitHub Pages | GitHub commit on `main` | ✅ Code committed; published player still needs live visitor verification |
 
 ## 7. Future member onboarding (v2.0)
 
