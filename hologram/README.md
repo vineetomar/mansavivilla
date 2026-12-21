@@ -14,7 +14,7 @@ Shared link ────────┘        │
                              ├─ ../assets/moo-hologram-intro.en.vtt  optional captions (auto-loaded if present)
                              ├─ ../assets/vineet-tomar-portrait.jpg  poster and fallback
                              ├─ vineet-tomar-moo.vcf                  Save Contact (vCard 3.0 + photo)
-                             ├─ print/                                QR PNG, badge PDF/PNG
+                             ├─ print/                                Browser QR/badge generator with print-to-PDF
                              └─ ../#opportunities                     live Offer / Seek / Build board (main page)
 ```
 
@@ -40,10 +40,12 @@ Shared link ────────┘        │
 
 ## 4. Print
 
-* `print/moo-badge-85x110-vineet-tomar.pdf`: 85 × 110 mm trim with 3 mm bleed (91 × 116 mm page) and crop marks. The QR is vector and 39 mm wide. Colours are RGB; ask the printer to convert them to CMYK and send a proof.
-* `print/moo-badge-85x110-vineet-tomar-300dpi.png`: raster preview at 300 dpi.
-* `print/moo-hologram-qr.png`: 2385 px, ECC level Q, with a 4-module quiet zone. Print it at least 20 mm wide.
+* **Designer-supplied ZIP (separate from GitHub):** `print/moo-badge-85x110-vineet-tomar.pdf`: 85 × 110 mm trim with 3 mm bleed (91 × 116 mm page) and crop marks. The QR is vector and 39 mm wide. Colours are RGB; ask the printer to convert them to CMYK and send a proof.
+* **Designer-supplied ZIP:** `print/moo-badge-85x110-vineet-tomar-300dpi.png`: raster preview at 300 dpi.
+* **Designer-supplied ZIP:** `print/moo-hologram-qr.png`: 2385 px, ECC level Q, with a 4-module quiet zone. Print it at least 20 mm wide.
 * The portrait source is only 176 × 206 px. For sharper print, replace `assets/vineet-tomar-portrait.jpg` with a photo of at least 600 × 600 px and rerun the badge build.
+
+**Public GitHub site:** `/hologram/print/` generates a scannable QR and 300 dpi print artwork in-browser; use its print command to Save as PDF. The binary PDF/PNG originals remain in the supplied ZIP and are not hosted in the public repository. The published portrait uses the repaired SVG wrapper to avoid the legacy JPEG rendering problem.
 
 ## 5. Costs (December 2026, approximate)
 
