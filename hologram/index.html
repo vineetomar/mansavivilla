@@ -431,7 +431,7 @@ $('copyUrl').addEventListener('click', () => copyLink(t => $('nfcStatus').textCo
 
 /* ===== QR (on-screen) ===== */
 (function(){
-  if(typeof QRCode === 'undefined'){ $('qr').innerHTML = '<a href="print/" style="color:#fff">QR unavailable here; open Print QR Studio ↗</a>'; return; }
+  if(typeof QRCode === 'undefined'){ $('qr').innerHTML = '<img src="print/moo-hologram-qr.svg" width="172" height="172" alt="QR code for '+PERMALINK+'">'; return; }
   $('qr').innerHTML = '';
   new QRCode($('qr'), {text:PERMALINK, width:172, height:172, colorDark:'#071B18', colorLight:'#FFFFFF', correctLevel:QRCode.CorrectLevel.Q});
 })();
