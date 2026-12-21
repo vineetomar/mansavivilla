@@ -1,5 +1,7 @@
 # MOO AI Hologram Digital Business Card — v1.0
 
+**MOO brand architecture:** The individual identity is **MOO — Man of Opportunity**. The member network/ERP is **MOO — Members of Opportunity**. The existing HeyGen video was produced with the older spoken words *Men of Opportunity*, so its audio/title must be updated separately when the video is re-rendered. The original HeyGen video title below is preserved as a historic asset label.
+
 Permanent URL (QR + NFC): **https://vineetomar.github.io/mansavivilla/hologram/**
 
 This is a static page on GitHub Pages. It has no MOO backend, first-party analytics or embedded API keys. The optional HeyGen player is third-party content loaded after the visitor chooses to watch.

@@ -1,5 +1,8 @@
 # MOO 2.0 — Member Opportunity Network
 
+**Brand architecture:** MOO is **Man of Opportunity** for an individual's profile and digital badge. The community/ERP is **Members of Opportunity**; participation is inclusive. Public member profiles require opt-in and do not automatically publish imported contacts.
+
+
 Public portal: https://vineetomar.github.io/mansavivilla/erp/
 
 **Status**: Demo mode until Supabase is configured. GitHub Pages serves the static frontend; it is not a database. In demo mode, edits are only stored in that browser's localStorage and cannot be seen across devices.

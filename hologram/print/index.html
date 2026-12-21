@@ -9,7 +9,7 @@ h1{font:normal 42px Georgia,serif;margin:12px 0}h2{font-size:20px}.muted{color:#
 @media print{@page{size:91mm 116mm;margin:0}body{background:#fff}.head,.controls,.intro,.panels{display:none!important}#printPane{display:block!important;width:91mm;height:116mm;margin:0;padding:0}#printPane img{display:block;width:91mm;height:116mm;max-width:none;max-height:none;margin:0;box-shadow:none}}
 #printPane{display:none}
 </style></head><body>
-<header class="head"><div style="max-width:1050px;margin:auto;display:flex;justify-content:space-between;gap:12px"><strong>MOO · MEN OF OPPORTUNITY</strong><a href="../">← Hologram card</a></div></header>
+<header class="head"><div style="max-width:1050px;margin:auto;display:flex;justify-content:space-between;gap:12px"><strong>MOO · MAN OF OPPORTUNITY</strong><a href="../">← Hologram card</a></div></header>
 <main><div class="intro"><div style="font-weight:800;letter-spacing:.18em;font-size:11px;color:#956d50">LOCAL · DIGITAL · TRUST</div><h1>Print your MOO QR badge.</h1><p class="muted">Create real scannable QR artwork or a 300 dpi 85 × 110 mm magnetic badge (3 mm bleed included). The permanent URL will stay the same when the hologram video is updated.</p><p class="alert">QR target: <span class="url">https://vineetomar.github.io/mansavivilla/hologram/</span><br>Always scan a physical print proof before ordering. For a metal or magnetic badge, use an on-metal NFC tag.</p></div>
 <div class="panels"><section class="card"><h2>1 · Scan-ready QR</h2><div id="qrbox">Preparing QR…</div><div class="controls"><button class="btn" id="qrbtn" onclick="downloadQR()">Download QR PNG</button></div><p class="muted">The black-and-white code has a clean white margin; keep it undistorted when printing.</p></section>
 <section class="card"><h2>2 · MOO badge artwork</h2><img class="preview" id="badgePreview" alt="MOO badge design for Vineet Tomar"/><div class="controls"><button class="btn" onclick="downloadBadge()">Download 300 dpi badge PNG</button><button class="btn alt" onclick="window.print()">Print / Save as PDF</button></div><p class="muted">Print at 100% scale, 91 × 116 mm including bleed. Crop to 85 × 110 mm. The original printer-ready PDF supplied by the designer is also available in the source ZIP, but is not hosted on this page.</p></section></div></main>
@@ -30,7 +30,7 @@ function makeBadge(){
  /* 300 dpi: bleed 3 mm = 35 px, safe zone 3 mm inside trim = 71 px from page edge */
  g.strokeStyle='#DC976C';g.lineWidth=12;rrect(g,77,77,921,1216,28);g.stroke();
  g.textAlign='center';g.fillStyle='#ffdcbe';g.font='bold 160px Arial';g.fillText('MOO',537,250);
- g.fillStyle='#fff8ee';g.font='bold 34px Arial';g.fillText('MEN OF OPPORTUNITY',537,305);
+ g.fillStyle='#fff8ee';g.font='bold 34px Arial';g.fillText('MAN OF OPPORTUNITY',537,305);
  g.strokeStyle='#DC976C';g.lineWidth=3;g.beginPath();g.moveTo(247,338);g.lineTo(828,338);g.stroke();
  g.font='bold 58px Arial';g.fillText(NAME,537,412,820);
  g.fillStyle='#fff';rrect(g,187,452,700,700,24);g.fill();g.imageSmoothingEnabled=false;g.drawImage(qr,237,502,600,600);g.imageSmoothingEnabled=true;
